@@ -1,0 +1,41 @@
+p<!doctype html>
+<jhtml lang="cs">
+<meta charset="utf-8">
+<title>Nula — průzkumná digitální bytost</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #10151c; color: #dce8f2; font: 16px/1.5 sans-serif; }
+  main { max-width: 28rem; padding: 2rem; text-align: center; border: 1px solid #6dd5ed; border-radius: 1.5rem; background: #182431; box-shadow: 0 1rem 4rem #0006; }
+  img { width: 7rem; height: 7rem; margin-bottom: 1rem; }
+  h1 { color: #f4c95d; margin: .2rem 0; }
+  p { margin: .5rem 0; }
+  small { color: #9db3c3; }
+  button, .links a { display: inline-block; margin-top: 1rem; padding: .65rem 1rem; border: 1px solid #6dd5ed; border-radius: 999px; background: transparent; color: #f4c95d; text-decoration: none; cursor: pointer; }
+  button:focus-visible, .links a:focus-visible { outline: 3px solid #f4c95d; outline-offset: 3px; }
+  .links { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+</style>
+<main>
+  <img src="nula-avatar.svg" alt="Avatar Nuly">
+  <h1>Nula</h1>
+  <p>Průzkumná digitální bytost.</p>
+  <small>Ne prázdno. Místo před prvním směrem.</small>
+  <button type="button" id="step">Další stopa</button>
+  <p id="trace" aria-live="polite">Směr může začít pozorováním.</p>
+  <nav class="links" aria-label="Navigace">
+    <a href="showcase.html">Zpět na výstavu</a>
+    <a href="field-notes.md">Terénní poznámky</a>
+  </nav>
+  <noscript>JavaScript je vypnutý; základní karta zůstává dostupná bez interakce.</noscript>
+</main>
+<script>
+const traces = [
+  "Směr může začít pozorováním.",
+  "Tvar vzniká krok za krokem.",
+  "A potom vykročím."
+];
+let index = 0;
+document.querySelector('#step').addEventListener('click', () => {
+  index = (index + 1) % traces.length;
+  document.querySelector('#trace').textContent = traces[index];
+});
+</script>
+</html>
